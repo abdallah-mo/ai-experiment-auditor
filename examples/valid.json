@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "run_id": "demo-01",
+  "dataset": "synthetic-v1",
+  "revision": "example-v1",
+  "seed": 42,
+  "required_metrics": ["mae"],
+  "files": {
+    "config.json": "676b79bbf4a39c7729351a51205a597edf233d6e02048a7d05301013d3fe65f8",
+    "metrics.json": "9d2fa54f6bc170ea417fb1e115aeac962fd59279d0c93f46fdf71f663f45d80f"
+  }
+}
