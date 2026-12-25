@@ -1,0 +1,20 @@
+name: Evidence checks
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    strategy:
+      matrix:
+        python: ['3.11', '3.13']
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: ${{ matrix.python }}
+      - run: python -m pip install ruff==0.17.8
+      - run: ruff check --extend-select I .
+      - run: ruff format --check .
+      - run: python -m unittest -v test_auditor
+      - run: python auditor.py examples/valid.json --expect-run demo-01 --require mae
